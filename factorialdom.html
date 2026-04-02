@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factorials</title>
+</head>
+<body>
+    <h2>Factorials of Numbers</h2>
+    <label>Enter The Number To Check Factorials</label><br>
+    <input id="intse" placeholder="Enter The Number To Check:">
+    <button onclick="Factor()">Submit Here</button>
+    <p id="result"></p>
+
+    <script>
+        function Factor() {
+            let num = parseInt(document.getElementById("intse").value);
+
+            if (isNaN(num) || num < 0) {
+                document.getElementById("result").innerText = "Please enter a non-negative integer.";
+                return;
+            }
+            let fact = 1;
+            for (let i = 1; i <= num; i++) {
+                fact *= i;
+            }
+            document.getElementById("result").innerText = "Factorial of " + num + " is " + fact;
+        }
+    </script>
+</body>
+</html>

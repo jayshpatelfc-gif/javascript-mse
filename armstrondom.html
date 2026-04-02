@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armstrong Number</title>
+</head>
+<body>
+    <h2>Armstrong Number Check</h2>
+    <label id = "entr">Enter The Number To Check:</label><br>
+    <input id="valtr"placeholder= "Enter Here" >
+    <button onclick="checkArm()">Submit Here</button>
+    <p id="result"></p>
+
+    <script>
+       function checkArm() {
+            let num = parseInt(document.getElementById("valtr").value);
+            let sum = 0;
+            let temp = num;
+            let digits = num.toString().length;
+
+            while (temp > 0) {
+                let digit = temp % 10;
+                sum += Math.pow(digit, digits);
+                temp = Math.floor(temp / 10);
+            }
+
+            if (sum === num) {
+                document.getElementById("result").innerText = num + " is an Armstrong number!";
+            } else {
+                document.getElementById("result").innerText = num + " is NOT an Armstrong number.";
+            }
+        }
+
+    </script>
+    
+</body>
+</html>
